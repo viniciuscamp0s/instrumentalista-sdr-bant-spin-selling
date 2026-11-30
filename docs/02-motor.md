@@ -91,6 +91,15 @@ O erro que gerou a escolha: com a política B implícita, qualquer "ok" do dono 
 4 leads ficaram parados dias sem ninguém perceber. **A troca de dono da conversa só acontece por ação
 explícita** (botão, ou o próprio agente chamando o humano), nunca por efeito colateral.
 
+**Com a política B, a equipe que escreve antes da qualificação mínima não tira o lead do agente.** A fala do
+humano só passa a conversa ao humano depois que a qualificação mínima fechou (o lead está em proposta ou
+ganho, ou já passou por proposta no histórico de etapas). Antes disso ela é contexto, como na política A: o
+agente não repete o que a equipe já respondeu e segue só o que falta da qualificação mínima
+(`docs/01-metodo-de-venda.md`, "Abertura leve e qualificação mínima"). Sem essa regra, um "oi, já te
+respondo" da equipe no começo deixa o lead sem nome, sem cidade e sem faixa, e o vendedor recebe uma conversa
+vazia. Funil que já converte muito bem com a equipe assumindo cedo pode deixar a política B desligada: é uma
+chave por conta, não regra global.
+
 ## Freios de segurança e de custo
 
 | Freio | Valor | Por quê |
