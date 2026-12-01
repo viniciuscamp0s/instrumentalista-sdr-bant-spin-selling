@@ -100,6 +100,43 @@ respondo" da equipe no começo deixa o lead sem nome, sem cidade e sem faixa, e 
 vazia. Funil que já converte muito bem com a equipe assumindo cedo pode deixar a política B desligada: é uma
 chave por conta, não regra global.
 
+## Conversa que não é venda: o gatilho de processo seletivo
+
+Toda empresa que anuncia uma vaga recebe, no mesmo WhatsApp do comercial, mensagens de candidato ("vi a vaga
+de vendedor", "quero me candidatar"). Se isso entra como lead, o agente gasta IA tentando vender a quem quer
+emprego, o follow-up persegue o candidato, e relatório, funil e custo por lead ficam sujos. A regra: **quem
+escreve com a frase da vaga vira candidato, nunca lead, e recebe uma resposta pronta, uma vez, sem IA.**
+
+1. **A frase é configuração da empresa, não do código.** Até 10 frases por empresa, cada uma ligável e
+   desligável. Sem configuração, nada muda. Frase com menos de 10 caracteres é ignorada (curta demais casa
+   com conversa comum).
+2. **A comparação perdoa o jeito de escrever:** em qualquer ponto do texto, sem acento, caixa e pontuação, e
+   com até 15% de erro de digitação (distância de edição sobre o tamanho da frase).
+3. **Tabelas próprias, nunca as do lead.** O candidato e as mensagens dele moram em tabelas separadas. Assim
+   o agente de vendas, o follow-up, a nutrição, a reativação, os relatórios, o painel, o funil e o custo por
+   lead **nunca o veem, por construção**, sem depender de cada módulo lembrar de um filtro.
+4. **Ordem da classificação:** primeiro "já é lead?", depois "é candidato?", só depois disparo, anúncio e
+   demais gatilhos. Quem já é lead segue lead mesmo citando a vaga; quem já é candidato segue candidato mesmo
+   clicando num anúncio depois.
+5. **Resposta pronta, sem IA, uma vez só, por uma saída só.** Uma única função envia ao candidato. Ela
+   reivindica a resposta de forma atômica (atualiza de `pendente` para em envio e confere que uma linha mudou)
+   e **nunca tenta de novo**. Antes de enviar, confere a configuração ligada, o canal conectado, a pausa da IA
+   daquela conversa e o modo ensaio (em ensaio, só os números de teste recebem). O resultado fica gravado:
+   `bloqueada` (uma trava segurou), `incerta` (o WhatsApp não respondeu: não reenvia, porque pode ter saído),
+   `falhou` (recusado). O webhook chama a resposta depois de gravar a mensagem, e essa chamada nunca lança
+   erro para cima: candidato nunca derruba o recebimento de lead.
+6. **O resto da conversa fica com ele.** As mensagens seguintes do candidato, a resposta da equipe pelo
+   celular e o eco da nossa própria resposta entram só nas tabelas do candidato. No log, só o nome do erro,
+   nunca o conteúdo (candidato manda currículo e dado pessoal).
+7. **A equipe vê numa caixa própria, só leitura**, visível a quem administra a conta, nunca a todo usuário; a
+   conversa com o candidato segue pelo WhatsApp da empresa, com gente.
+8. **O `/reset` do ensaio apaga também o candidato de teste**, senão o número de teste fica preso como
+   candidato e nunca mais testa o funil de venda.
+
+É a exceção nomeada à regra "conversa que não é lead não grava nada" (passo 2 do fluxo): o candidato é
+gravado, mas num lugar onde a venda não alcança. O mesmo desenho serve a qualquer outro fluxo paralelo ao de
+venda que chegue pelo mesmo número (fornecedor, imprensa, suporte de cliente antigo).
+
 ## Freios de segurança e de custo
 
 | Freio | Valor | Por quê |

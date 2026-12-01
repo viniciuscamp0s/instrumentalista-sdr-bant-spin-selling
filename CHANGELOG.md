@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01
+
+- **Gatilho de processo seletivo** (`docs/02-motor.md`): quem escreve ao WhatsApp do comercial com a frase de
+  uma vaga anunciada vira candidato em tabelas próprias, nunca lead, e recebe uma vez uma resposta pronta, sem
+  IA. Frase configurável por empresa (até 10, tolerante a acento, caixa, pontuação e até 15% de erro de
+  digitação), ordem da classificação, envio único com reivindicação atômica e sem nova tentativa, travas de
+  canal, pausa e modo ensaio, caixa só leitura para quem administra e `/reset` do ensaio apagando o candidato
+  de teste. Agente de vendas, follow-up, relatórios e custo por lead nunca o veem, por construção.
+
 ## 2026-11-30
 
 - **Abertura leve e qualificação mínima** (`docs/01-metodo-de-venda.md`): a primeira mensagem nunca pede dado
