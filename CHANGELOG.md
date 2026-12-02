@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02
+
+- **Exceção por empresa: etapas próprias da ficha** (`docs/01-metodo-de-venda.md`): a empresa cuja ficha já traz
+  uma estrutura de etapas completa pode trocar a regra da qualificação mínima por "seguir as etapas da ficha na
+  ordem e só ir a proposta e chamar o responsável onde a ficha mandar". Chave em lista curta no código, decidida
+  pelo dono do sistema, com a seção de regras fixas regravada nas fichas salvas por um comando. Aviso: chamar o
+  responsável passa o lead ao humano, e o que a ficha mandar depois não sai pelo agente.
+
 ## 2026-12-01
 
 - **Gatilho de processo seletivo** (`docs/02-motor.md`): quem escreve ao WhatsApp do comercial com a frase de

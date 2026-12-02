@@ -44,6 +44,16 @@ escrito pelo cliente:
    endereço só se a ficha pedir, e o pedido opcional que a ficha definir). **Ela nunca trava o encaminhamento:**
    o lead já foi passado ao vendedor, com ou sem resposta.
 
+**Exceção por empresa: o cliente que desenhou as próprias etapas.** Quando a ficha escrita pelo cliente já traz
+uma estrutura de etapas completa e testada (por exemplo, oito etapas em ordem, cada uma com a sua pergunta e a
+sua saída), a regra de que a qualificação mínima vale acima do roteiro do cliente pode ser trocada, para essa
+empresa e só para ela, por duas regras: **(1) o agente segue as etapas da ficha na ordem; (2) ele só move o
+lead para proposta e só chama o responsável onde a ficha mandar.** A chave é uma lista curta no código, nunca
+um campo que o cliente liga sozinho: entrar ou sair da lista é decisão do dono do sistema e, depois dela, o
+texto da seção de regras fixas é regravado em todas as fichas já salvas por um comando único. Atenção ao
+efeito: chamar o responsável passa o lead ao humano, então **tudo o que a ficha mandar depois desse ponto não
+sai pelo agente.** Quem usa a exceção escreve a ficha sabendo disso.
+
 Quando a proposta é montada por código a partir dos dados (um resumo ao lead), o resumo fecha pedindo o que
 ficou em branco e, se fizer sentido, a foto ou o PDF do documento que o lead tem em mãos.
 
