@@ -137,6 +137,36 @@ escreve com a frase da vaga vira candidato, nunca lead, e recebe uma resposta pr
 gravado, mas num lugar onde a venda não alcança. O mesmo desenho serve a qualquer outro fluxo paralelo ao de
 venda que chegue pelo mesmo número (fornecedor, imprensa, suporte de cliente antigo).
 
+### Se a empresa usa um CRM externo: o card do candidato anda sozinho para o recrutamento
+
+Quando há sincronia com um CRM de terceiro, o candidato costuma nascer lá como "nova oportunidade" de venda
+(a integração do próprio WhatsApp cria o card). Sem tratar isso, o erro que o gatilho corrigiu aqui continua
+vivo do lado de lá: o vendedor vê candidato no funil de venda. A regra: com a sincronia **e** o gatilho
+ligados na empresa, o card sai da etapa de entrada da venda para a etapa de recrutamento.
+
+1. **Fila própria, na mesma transação.** O candidato que nasce entra numa fila de movimentos só dele, na mesma
+   transação que grava o candidato. Nada vai para as tabelas de lead nem para a fila de movimentos de venda.
+2. **Achar o card pelo telefone** (e pela variante do nono dígito, ou a equivalente do país), exigindo
+   exatamente um. Nenhum card: tenta a cada minuto até 30 min depois de o candidato nascer; só então registra
+   "sem card", sem contar como falha nem pausar.
+3. **Só anda o card que está apenas na etapa de entrada** do funil sincronizado, não excluído nem perdido. Já no
+   recrutamento: "já está lá". Qualquer outra etapa ou funil: "fora da etapa". **Nunca para trás.**
+4. **Escreve e relê.** Adiciona a etapa de recrutamento informando a etapa de origem e relê o card (3 vezes, com
+   2 s). Está só no recrutamento: movido. Ficou nas duas: uma remoção da etapa de entrada e nova releitura.
+   Qualquer outro resultado pausa a sincronia da empresa. Releitura (ou remoção) sem resposta fica "a conferir",
+   e a rodada seguinte relê **sem repetir a escrita**.
+5. **Mapa de etapas lido pelos nomes** (funil de origem, etapa de entrada, funil de destino, etapa de
+   recrutamento) a cada vez que a configuração é aplicada; nome que falta ou se repete recusa a configuração.
+6. **Nasce desligado e em ensaio**, e só o administrador muda. O modo real só depois de um ensaio ter mostrado ao
+   menos um movimento que faria. Ligar ou trocar de modo põe na fila os candidatos das últimas 24 h e descarta a
+   fila do outro modo.
+7. **O freio é o mesmo da sincronia de venda:** acesso negado (inclui token vencido) pausa na hora, 5 falhas
+   seguidas pausam e divergência na releitura pausa tudo daquela empresa; a retomada é uma ordem só, para os
+   dois fluxos. Falha comum tenta de novo em 15 min, até 3 vezes.
+8. **Sem dado pessoal para fora.** Painel e prévia mostram só nome da etapa, resultado e data; nome, telefone,
+   card e token nunca entram em log, aviso, painel ou prévia. A integração nunca cria, apaga nem edita lead,
+   card ou campo: só move a etapa.
+
 ## Freios de segurança e de custo
 
 | Freio | Valor | Por quê |

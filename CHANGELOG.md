@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03
+
+- **Candidato de vaga no CRM externo** (`docs/02-motor.md`): com sincronia e gatilho de processo seletivo
+  ligados, o card do candidato sai sozinho da etapa de entrada da venda para a etapa de recrutamento. Fila
+  própria na mesma transação, busca por telefone com espera de até 30 min, movimento nunca para trás, escrita
+  relida sem repetição do envio, ensaio antes do real, freio compartilhado com a sincronia e nenhum dado pessoal
+  em log ou painel.
+
 ## 2026-12-02
 
 - **Exceção por empresa: etapas próprias da ficha** (`docs/01-metodo-de-venda.md`): a empresa cuja ficha já traz
