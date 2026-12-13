@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-13
+
+- **Aviso único de lead de alto valor** (`docs/02-motor.md`, passo 15): quando a tag gravada na conversa faz o
+  lead passar do piso, o responsável recebe um aviso de reclassificação com a faixa na primeira linha. Piso numa
+  casa só, chave gravada antes do envio e apagada se ninguém recebeu, tag manual não avisa, ensaio só no número
+  de teste.
+
 ## 2026-12-03
 
 - **Candidato de vaga no CRM externo** (`docs/02-motor.md`): com sincronia e gatilho de processo seletivo

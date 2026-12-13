@@ -67,6 +67,21 @@ muito mais previsível que um "agente com ferramentas".
     (atualização condicional): arrasto manual no funil sempre vence o agente.
 14. **Passe ao humano quando pedido** (`chamar_humano`), com atualização condicional (duas rodadas juntas
     não avisam duas vezes). O aviso ao responsável leva nome, motivo e link, **nunca o texto da conversa**.
+15. **Lead de alto valor avisa uma vez** (opcional). Se o registro do passo 13 fez o lead **passar** a ser de
+    alto valor (antes não passava, agora passa), pela tag que o modelo gravou na conversa, saia um aviso de
+    reclassificação. Regras e travas:
+    - **A regra de "alto valor" tem uma casa só** (um arquivo com o piso em número), usada pelo aviso, pelo
+      destaque no funil e pelo aviso de cadastro novo. Quem precisar de cópia gera a cópia, com teste que
+      falha enquanto as duas divergirem.
+    - **Vale o piso da faixa** ("de 800 a 1.000" é 800); "até", "menos de" e "abaixo de" não têm piso. A
+      resposta do formulário e a tag da conversa são duas fontes: basta uma passar.
+    - **Primeira linha com o selo e a faixa**, depois o nome e o link. Nunca o telefone nem o texto da conversa.
+    - **Chave única por lead gravada antes do envio** (`alto-valor:<lead>`) e apagada se nenhum destino
+      recebeu: não repete, e falha de envio não some calada. Sucesso e falha viram evento no lead.
+    - **Tag posta à mão pela equipe não avisa** (quem pôs já sabe). O lead que já chega de alto valor pelo
+      cadastro leva o selo no próprio aviso de cadastro, sem segundo aviso.
+    - Em ensaio, vai só ao número de teste; conta de demonstração nunca recebe. Não muda o atendimento, o
+      follow-up nem disparo.
 
 ## Eco do WhatsApp (essencial para o handoff funcionar)
 
