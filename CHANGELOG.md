@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16
+
+- **Valor exato antes do orçamento, por empresa** (`docs/01-metodo-de-venda.md`): chave opcional para quem não
+  pode orçar só com a faixa do formulário. O agente pede o valor (no máximo duas vezes), o código reprova o
+  fechamento sem valor dito pelo lead, lido no anexo ou posto pela equipe, e tag com faixa ou número inventado não
+  é gravada. Corrige o repasse ao vendedor com faixa que não batia com o valor real.
+
 ## 2026-12-13
 
 - **Aviso único de lead de alto valor** (`docs/02-motor.md`, passo 15): quando a tag gravada na conversa faz o

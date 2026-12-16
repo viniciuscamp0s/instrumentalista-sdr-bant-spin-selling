@@ -54,6 +54,26 @@ texto da seção de regras fixas é regravado em todas as fichas já salvas por 
 efeito: chamar o responsável passa o lead ao humano, então **tudo o que a ficha mandar depois desse ponto não
 sai pelo agente.** Quem usa a exceção escreve a ficha sabendo disso.
 
+**Exceção por empresa: o valor exato antes do orçamento.** Quando o dado de corte chega do formulário como faixa
+("de 500 a 1.000") e o vendedor precisa do número para orçar, a empresa pode exigir o **valor dito pelo lead**.
+O sintoma que pede a chave: a maioria das passagens ao vendedor saindo só com a faixa marcada, e quem marcou a
+faixa alta dizendo, na conversa, um valor bem menor. **Faixa de formulário não é o dado.** Regras:
+
+- **Chave por empresa, só o dono do sistema liga.** Ausente, tudo como acima. A tela da empresa e integrações
+  preservam a chave ao salvar. Antes de voltar o sistema para uma versão que não conhece a chave, tire a chave
+  da configuração, senão a versão anterior lê a configuração como inválida.
+- **A abertura não muda.** A primeira pergunta depois que o lead responde é o valor (ou a foto do documento onde
+  ele está), com no máximo um segundo pedido. Sem valor, o lead fica em qualificação e o follow-up segue como
+  sempre. Número de cabeça vale, a unidade alternativa que o lead conhece vale, e a checagem de corte usa o
+  valor dito, nunca a faixa.
+- **A trava é do código, não do prompt.** Sem valor dito pelo lead, lido no anexo ou posto pela equipe na tag, a
+  resposta que move para proposta, que chama o responsável pelo motivo "qualificado" ou que traz o texto do
+  fechamento é reprovada e gerada de novo com o erro explicado. Reprovada de novo, sai a frase fixa do pedido,
+  nunca o fechamento.
+- **Tag igual à faixa, ou com número que o lead não disse, não conta e nem é gravada.**
+- **Os outros motivos de chamar o responsável** (pediu uma pessoa, suporte, fora da região) continuam chamando,
+  sem andar a etapa; a pessoa move o lead à mão.
+
 Quando a proposta é montada por código a partir dos dados (um resumo ao lead), o resumo fecha pedindo o que
 ficou em branco e, se fizer sentido, a foto ou o PDF do documento que o lead tem em mãos.
 
