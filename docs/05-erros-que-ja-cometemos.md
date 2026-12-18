@@ -70,6 +70,8 @@
 | Um número sozinho podia gastar o teto do mês | sem limite por conversa | 20 chamadas por conversa por hora |
 | Ligar o agente fez ele responder conversas antigas | sem janela de idade | pergunta com mais de 6 h não se responde; follow-up só de conversa com até 24 h |
 | Aviso ao vendedor com o texto da conversa do lead | privacidade não pensada | aviso leva nome, motivo e link |
+| O agente respondeu o comprovante de pagamento de um parceiro como se fosse lead novo | a marca "veio de anúncio" fica grudada na conversa de quem um dia clicou; o sistema a tratava como lead | marca fraca (sem identificador de clique nem de origem) só abre lead com a frase-gatilho ou uma mensagem pronta de anúncio; o resto é ignorado (`docs/02-motor.md`) |
+| A IA devolvida a uma conversa já ganha ou perdida | só o botão escondia a opção; a API aceitava | em ganho e perda a devolução é recusada no servidor, por qualquer caminho (`docs/02-motor.md`) |
 | A maioria das passagens ao vendedor saía só com a faixa do formulário, e o valor real do lead era bem menor | o dado de corte vinha do formulário e nada exigia que o lead o dissesse | chave por empresa: valor exato antes do orçamento, travada por código (`docs/01-metodo-de-venda.md`) |
 
 ## Recusa e follow-up

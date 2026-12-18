@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-18
+
+- **Anúncio sem identificação não abre lead sozinho** (`docs/02-motor.md`): a marca "veio de anúncio" fica grudada
+  na conversa de quem um dia clicou. Sem identificador de clique nem de origem, só abre lead a mensagem de texto
+  com a frase-gatilho da empresa ou uma mensagem pronta de anúncio; o resto é ignorado e a equipe atende. A lista
+  das mensagens prontas sai dos dados, e a regra se mede no histórico antes de ligar.
+- **Assumir / Devolver para IA, uma regra só** (`docs/02-motor.md`): devolver só quando uma pessoa está com a
+  conversa, assumir nunca toma a conversa de outra pessoa, e em ganho e perda a devolução é recusada no servidor.
+- **Duas fichas na mesma empresa** (`docs/02-motor.md`): a trilha do lead escolhe a ficha; trilha removida volta à
+  principal.
+
 ## 2026-12-16
 
 - **Valor exato antes do orçamento, por empresa** (`docs/01-metodo-de-venda.md`): chave opcional para quem não

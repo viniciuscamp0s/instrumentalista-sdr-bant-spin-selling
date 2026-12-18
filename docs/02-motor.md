@@ -115,6 +115,46 @@ respondo" da equipe no começo deixa o lead sem nome, sem cidade e sem faixa, e 
 vazia. Funil que já converte muito bem com a equipe assumindo cedo pode deixar a política B desligada: é uma
 chave por conta, não regra global.
 
+### O botão Assumir / Devolver para IA: uma regra só, em todo lugar
+
+O botão que passa a conversa de quem atende (a IA ou uma pessoa) existe em vários pontos da tela (cartão do
+funil, prévia, caixa de entrada, ficha do lead). **A regra mora numa função só**, e todos os pontos a leem, senão
+cada tela decide de um jeito:
+
+1. **Devolver só aparece quando uma pessoa está com a conversa.** Com a IA parada e ninguém atendendo, o botão
+   mostra Assumir; devolver direto é pela transferência, que escolhe o destino.
+2. **Assumir para a IA e põe quem clicou como atendente**, mesmo no lugar de quem a distribuição pôs com a IA
+   ainda ativa. **Nunca toma a conversa que outra pessoa já assumiu**, e quem não é administrador não toma a
+   atribuída a outro.
+3. **Em ganho e perda a devolução à IA é recusada no servidor**, por qualquer caminho (botão, API, automação),
+   com o motivo na tela. Esconder o botão não basta: a trava vale onde o dado muda.
+
+## Anúncio sem identificação não abre lead sozinho
+
+O WhatsApp marca a conversa de quem clicou num anúncio ("veio de anúncio"), e essa marca **fica grudada na
+conversa**: meses depois, a mesma pessoa escreve sobre outra coisa (um comprovante de pagamento de um parceiro,
+uma dúvida de cliente antigo) e o sistema a trata como lead novo de campanha. O agente responde, o follow-up
+persegue, e o relatório conta um lead que nunca veio da campanha.
+
+1. **Marca forte** (o anúncio traz o identificador do clique ou da origem): lead, como sempre.
+2. **Marca fraca** (só diz que "veio de anúncio", sem nenhum dos dois identificadores): só abre lead a
+   **mensagem de texto** que carrega a **frase-gatilho da empresa** (a que o anúncio pré-preenche) ou uma das
+   mensagens prontas de anúncio da lista da conta, inteira ou no começo, com a origem registrada como anúncio.
+   Todo o resto é ignorado e anotado como "anúncio sem id": a equipe da empresa atende no WhatsApp dela.
+3. **A lista das mensagens prontas sai dos dados, não de palpite**: as primeiras mensagens dos leads que vieram
+   com identificador (o texto que se repete em duas ou mais empresas, mais a padrão do WhatsApp). Trocar a lista
+   é refazer essa medida.
+4. **Meça antes de ligar**: rode a regra sobre o histórico (por exemplo, 60 dias) e conte quantos leads
+   de marca fraca ela manteria e quantos ignoraria. Se ignorar lead que a empresa queria, a lista de mensagens
+   prontas está curta.
+
+## Duas fichas na mesma empresa: a trilha do lead escolhe
+
+Empresa que atende dois públicos com o mesmo número (clientes finais e parceiros, por exemplo) pode ter uma
+segunda ficha, chamada de trilha. Enquanto o lead apontar para uma trilha que existe, **o prompt e a conferência
+usam a ficha dela**, sem o áudio de abertura nem as ofertas extras da ficha principal. Trilha removida: o lead
+volta à ficha principal sozinho, sem erro e sem ficar sem atendimento.
+
 ## Conversa que não é venda: o gatilho de processo seletivo
 
 Toda empresa que anuncia uma vaga recebe, no mesmo WhatsApp do comercial, mensagens de candidato ("vi a vaga
