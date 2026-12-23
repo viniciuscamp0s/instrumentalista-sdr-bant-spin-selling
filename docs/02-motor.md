@@ -148,6 +148,32 @@ persegue, e o relatório conta um lead que nunca veio da campanha.
    de marca fraca ela manteria e quantos ignoraria. Se ignorar lead que a empresa queria, a lista de mensagens
    prontas está curta.
 
+## O agente num número que também é pessoal
+
+Às vezes o lead chega num número que alguém usa para a vida dele: o dono atende do próprio celular, ou o canal
+comercial não pode ser conectado porque o mesmo número já está conectado como pessoal (**nunca conecte o mesmo
+número duas vezes** na API de WhatsApp: use a conexão que existe). O agente pode atender ali, desde que o padrão
+seja **não ver e não falar**:
+
+1. **Só entra no CRM quem provou que é lead**: clique em anúncio com identificador, ou a frase-gatilho da empresa
+   (de qualquer ficha). O lead nasce **já marcado com essa conexão, na mesma transação**; depois disso, só a
+   conversa dele é lida. Conversa pessoal, grupo, histórico sincronizado e lead de outra conexão não gravam nada
+   nem recebem resposta.
+2. **Lead antigo, sem essa marca, fica de fora**, mesmo que clique no anúncio de novo.
+3. **Aqui a marca fraca de anúncio é mais estrita** que no canal comercial: sem identificador de clique nem de
+   origem, só a frase-gatilho abre lead (a lista de mensagens prontas não vale). A marca fica grudada na conversa,
+   e um contato pessoal que clicou um dia receberia resposta do agente.
+4. **A fala do dono pelo celular entra na conversa e não para o agente** (política A, acima).
+5. **Envio bloqueado por padrão** na camada de envio, antes da chamada de rede. Cada exceção tem nome próprio e só
+   é dada **depois de ler no banco** que o lead é daquela empresa e daquela conexão: texto e nota de voz, nunca
+   grupo nem número avulso. Um teste falha se outro arquivo usar a autorização.
+6. **O estado do número vem dessa conexão**, não da tabela de canais comerciais: agente, envio e follow-up leem o
+   mesmo lugar, e o follow-up confere o número de cada lead antes de mandar.
+7. **Assine o recibo de entrega** nessa conexão e grave só o de mensagem enviada a lead dela. Sem o recibo, todo
+   toque do follow-up conta como não entregue e o freio de entrega dispara. Mude só o webhook, sem reconectar.
+8. **O webhook do CRM continua descartando a conexão pessoal antes de tocar o banco**: o lead entra por uma porta
+   só. Log sem conversa, nome ou telefone.
+
 ## Duas fichas na mesma empresa: a trilha do lead escolhe
 
 Empresa que atende dois públicos com o mesmo número (clientes finais e parceiros, por exemplo) pode ter uma

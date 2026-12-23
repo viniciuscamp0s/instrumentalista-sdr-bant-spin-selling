@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23
+
+- **O agente num número que também é pessoal** (`docs/02-motor.md`): para quem não pode conectar o mesmo número
+  duas vezes. Só entra no CRM o lead de anúncio identificado ou de frase-gatilho; marca fraca de anúncio não abre
+  lead sozinha; envio bloqueado por padrão, liberado só depois de ler o lead no banco; recibo de entrega assinado
+  para o follow-up não se frear sozinho.
+
 ## 2026-12-18
 
 - **Anúncio sem identificação não abre lead sozinho** (`docs/02-motor.md`): a marca "veio de anúncio" fica grudada
