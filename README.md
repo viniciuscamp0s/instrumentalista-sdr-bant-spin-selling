@@ -80,6 +80,7 @@ JavaScript puro, sem dependência, Node 20 ou mais:
 | [`referencia/conferencia.mjs`](referencia/conferencia.mjs) | reprova a resposta antes de sair: tamanho, pontuação de robô, desculpa, link e valor fora da ficha, repetição, responder pelo lead |
 | [`referencia/recusa.mjs`](referencia/recusa.mjs) | recusa e pedido para sair por palavras, com a trava "preço e dúvida nunca são recusa" |
 | [`referencia/regras.mjs`](referencia/regras.mjs) | etapa só para a frente, BANT, MQL/SQL, tags, nome do lead |
+| [`referencia/prazo.mjs`](referencia/prazo.mjs) | a pergunta do prazo antes de encaminhar e a saída quando o lead fica em silêncio |
 | [`referencia/ritmo.mjs`](referencia/ritmo.mjs) | quando responder, quando descartar, "digitando", espera em falha |
 | [`referencia/ensaio.mjs`](referencia/ensaio.mjs) | modo ensaio só para números de teste e o `/reset` que apaga a conversa de teste |
 

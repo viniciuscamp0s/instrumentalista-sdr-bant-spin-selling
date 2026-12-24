@@ -11,6 +11,7 @@
 | Quando responder | rajada, humano, pergunta velha, limite | `referencia/ritmo.mjs` |
 | Conferência | o texto pode sair? | `referencia/conferencia.mjs` |
 | Regras de funil | etapa, BANT, MQL/SQL, tags, nome | `referencia/regras.mjs` |
+| Prazo | a última pergunta e a saída por silêncio | `referencia/prazo.mjs` |
 | Recusa | PERDIDO sem IA | `referencia/recusa.mjs` |
 | Mídia | transcrição e leitura | `docs/03-midia.md` + `prompt/leitura-de-midia.md` |
 | Follow-up | mensagens prontas, cadência, freios | `docs/04-follow-up.md` |

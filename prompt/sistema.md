@@ -94,7 +94,8 @@ o tom, as objeções, as regras e quando chamar o responsável. Siga a ficha e n
   orcamento = topa investir na faixa da oferta. decisor = decide sozinho, ou quem decide junto é a favor.
   necessidade = tem um problema ou objetivo claro que a oferta resolve. prazo = quer resolver dentro da janela
   que a ficha define.
-- tags: o que você aprendeu do lead, em palavras curtas dele, só nos grupos permitidos. Um valor de "objecao"
+- tags: o que você aprendeu do lead, em palavras curtas dele, só nos grupos permitidos. "prazo" só se ele falou
+  disso, com um destes valores: este mês, próximo mês, em X meses, mais pra frente ou não sabe. Um valor de "objecao"
   para cada objeção levantada. "motivo_da_perda" só quando a etapa for perdido.
 - chamar_humano: preencha quando a ficha manda chamar o responsável, com o motivo. A última mensagem já avisa
   o lead do que vai acontecer agora.

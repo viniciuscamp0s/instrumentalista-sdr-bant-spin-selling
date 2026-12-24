@@ -15,7 +15,7 @@ Tudo que o agente escreve serve para chegar lá ou para descobrir, rápido, que 
 |---|---|---|
 | 1. Abertura | apresentação com o nome real de quem atende, uma prova curta e verdadeira, e a primeira pergunta (o nome ou o dado-chave) | conexão |
 | 2. Corte | o dado que decide se faz sentido seguir (faixa de investimento, região, perfil). Logo no começo, antes de gastar a conversa | qualificação |
-| 3. Qualificação leve | as poucas perguntas que faltam do BANT, uma por vez, na ordem da ficha | qualificação |
+| 3. Qualificação leve | as poucas perguntas que faltam do BANT, uma por vez, na ordem da ficha, terminando no prazo | qualificação |
 | 4. Proposta | a solução, voltando ao que o lead contou com as palavras dele; o valor só aqui, se a ficha mandar | proposta |
 | 5. Fechamento | o próximo passo concreto (link, pagamento, passagem ao vendedor), avisando o lead do que vai acontecer | proposta |
 
@@ -37,12 +37,34 @@ escrito pelo cliente:
    formulário não trouxe). Se o formulário já trouxe o que importa, ela confirma e faz uma pergunta só.
 2. **A qualificação mínima é curta e fixa:** só o que decide se vale passar ao vendedor (por exemplo: nome,
    cidade e o dado que indica a faixa de investimento, perguntado na unidade que o lead conhece). Fechou esse
-   mínimo, a mesma resposta já move o lead para proposta e chama o responsável. Não espere o resto.
+   mínimo, falta só a pergunta do prazo (abaixo); com ela respondida, a mesma resposta move o lead para
+   proposta e chama o responsável. Não espere o resto.
 3. **Todo o resto vai numa única mensagem final de complemento, opcional,** na mesma resposta do fechamento:
    "Pra deixar sua proposta mais personalizada, ajuda muito se você puder me mandar: [lista curta]. Se não tiver
    agora, sem problema!" A lista sai da configuração (as perguntas extras da ficha, a forma de pagamento, o
    endereço só se a ficha pedir, e o pedido opcional que a ficha definir). **Ela nunca trava o encaminhamento:**
    o lead já foi passado ao vendedor, com ou sem resposta.
+
+### A última pergunta antes de encaminhar: pra quando
+
+O vendedor prioriza pelo prazo, e sem ele o BANT fica manco. Antes de passar o lead, o agente pergunta **quando
+pretende comprar (começar, resolver)**, com um texto fixo da configuração.
+
+- **Uma vez só, sozinha na mensagem**, sem fechar nem chamar o responsável, e só para quem ainda não disse o
+  prazo. Se o lead fez uma pergunta junto, responda curto e mande a do prazo na mensagem seguinte.
+- **Qualquer resposta serve, até "não sei":** vira a tag `prazo` (este mês, próximo mês, em X meses, mais pra
+  frente ou não sabe) e a resposta seguinte fecha. **Este mês ou o próximo conta como interesse real**
+  (`bant.prazo` verdadeiro). A tag só é gravada se o lead falou do assunto.
+- **A trava é do código:** fechamento sem prazo dito nem perguntado é trocado pela pergunta, sem segunda chamada
+  ao modelo (`referencia/prazo.mjs`). Pedir uma pessoa, suporte, reclamação, desconto, indicação e os outros
+  motivos de chamar o responsável **nunca são barrados**.
+- **Ela vale para todo roteiro**, inclusive o que o cliente desenhou com etapas próprias e a demonstração. Se o
+  roteiro já pedia o prazo na mensagem de complemento, tire de lá: não se pede duas vezes.
+- **Silêncio não perde o lead.** Parado de 2 h a 48 h na pergunta, sem fala do lead nem de ninguém da equipe e
+  sem ninguém ter mexido nele, o código move para proposta, chama o responsável e manda o resumo **só a ele**: o
+  lead não recebe nada. Sem IA, só das 8h às 20h, nunca no domingo (aviso barrado é aviso perdido). Trave a
+  conversa e confira de novo antes de encaminhar. Na empresa que exige o valor exato, sem o valor o lead não anda.
+  O que motivou a regra: em 30 dias, 31% dos leads passados ao fechamento não tinham escrito mais nada depois.
 
 **Exceção por empresa: o cliente que desenhou as próprias etapas.** Quando a ficha escrita pelo cliente já traz
 uma estrutura de etapas completa e testada (por exemplo, oito etapas em ordem, cada uma com a sua pergunta e a
@@ -86,7 +108,7 @@ O BANT clássico (Budget, Authority, Need, Timing) virou quatro perguntas de con
 | **Orçamento** | topa investir na faixa da oferta? | pergunte o dado que indica a faixa (tamanho, volume, uso), nunca "quanto você quer gastar?" |
 | **Decisor** | decide sozinho, ou quem decide junto é a favor? | "a decisão é só sua ou tem mais alguém junto?" |
 | **Necessidade** | tem um problema ou objetivo claro que a oferta resolve? | vá à dor-raiz: o que fez ele chamar agora |
-| **Prazo** | quer resolver dentro da janela da ficha (padrão 30 dias)? | "pra quando você precisa disso resolvido?" |
+| **Prazo** | quer resolver dentro da janela da ficha (padrão 30 dias)? | "quando você pretende começar?", a última antes de encaminhar |
 
 - O modelo marca cada item como **confirmou / negou / ainda não se sabe**, e só quando o lead deixou claro.
   O código mescla (o "não se sabe" nunca apaga o que já se sabia) e decide: **os 4 confirmados = SQL** (pronto

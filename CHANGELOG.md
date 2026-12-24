@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24
+
+- **A última pergunta antes de encaminhar: pra quando** (`docs/01-metodo-de-venda.md`, `referencia/prazo.mjs`):
+  uma vez só, travada por código; este mês ou o próximo conta como interesse real; quem fica em silêncio vai ao
+  responsável depois de 2 h sem receber nova mensagem.
+- **Anúncio sem identificação no número pessoal** (`docs/02-motor.md`): passa a abrir lead também para o contato
+  que nunca conversou com o dono, comparando todos os endereços do mesmo contato; descarte deixa o motivo no log.
+- **Saudação pela hora e nome no texto literal** (`docs/02-motor.md`, `referencia/texto.mjs`): `{saudacao}` só na
+  parte variável do prompt; `{primeiro_nome}` trocado antes da conferência.
+
 ## 2026-12-23
 
 - **O agente num número que também é pessoal** (`docs/02-motor.md`): para quem não pode conectar o mesmo número

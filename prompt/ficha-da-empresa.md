@@ -10,7 +10,8 @@
 >    valor inventado. Campo sem informação fica fora da ficha.
 > 3. **Linguagem natural, nunca notação.** Nada de seta (→), símbolo (≥ ≤), `===`, "Registrar campo", "Mover para".
 >    Condição vira frase: "se o investimento for de 5 mil ou mais".
-> 4. **Variável é sempre `{chave}`**, nunca `[chave]`. A única que o agente conhece por padrão é `{primeiro_nome}`.
+> 4. **Variável é sempre `{chave}`**, nunca `[chave]`. O agente conhece por padrão `{primeiro_nome}` e `{saudacao}`
+>    (Bom dia, Boa tarde ou Boa noite, pela hora).
 > 5. **Não descreva capacidade que o agente não tem** (agendar, mandar arquivo, mandar áudio) a menos que o seu
 >    sistema faça isso de verdade.
 >
@@ -43,8 +44,10 @@
 > FASE 2. CORTE: a pergunta do dado que decide, entre aspas, e o que fazer abaixo do corte (alternativa de
 > valor, depois indicação, só então encerrar).
 > FASE 3. QUALIFICAÇÃO: as perguntas, uma por item, na ordem, entre aspas.
-> FASE 4. PROPOSTA: como apresentar, quando o preço aparece.
-> FASE 5. FECHAMENTO: o próximo passo concreto e a frase que avisa o lead do que vai acontecer.
+> FASE 4. PRAZO: a pergunta de quando pretende comprar ou começar, entre aspas, sozinha, só se o lead ainda não disse.
+> Qualquer resposta serve; nunca repetir.
+> FASE 5. PROPOSTA: como apresentar, quando o preço aparece.
+> FASE 6. FECHAMENTO: o próximo passo concreto e a frase que avisa o lead do que vai acontecer.
 
 ## Tom de voz
 > 3 a 6 linhas. Ex.: "Direto e próximo, de quem vive o mercado. Pode usar tô, tá, pra. No máximo um emoji

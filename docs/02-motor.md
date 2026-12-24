@@ -44,6 +44,10 @@ muito mais previsível que um "agente com ferramentas".
 8. **Monte o prompt em duas partes:**
    - **prefixo, idêntico byte a byte em toda chamada da mesma empresa:** regras do sistema + ficha. Nada
      variável aqui (data, nome, estado), senão o cache do provedor não vale e o custo sobe;
+   - **saudação pela hora:** se a ficha usa `{saudacao}`, o estado leva Bom dia, Boa tarde ou Boa noite pela
+     hora do fuso do lead (o servidor costuma rodar em UTC). Muda com a hora: só na parte variável;
+   - **texto literal da ficha com `{primeiro_nome}`** (o que o código confere palavra por palavra): troque pelo
+     nome **antes** da conferência; sem nome, sai junto com a vírgula que o precede (`referencia/texto.mjs`);
    - **parte variável:** estado atual (primeiro nome, etapa, BANT em sim/não/não se sabe, tags), a conversa
      (últimas **20 mensagens**, cada uma cortada em 1.000 caracteres; mídia lida em até 2.200) e a linha
      final "Responda à última mensagem do lead.".
@@ -160,9 +164,21 @@ seja **não ver e não falar**:
    conversa dele é lida. Conversa pessoal, grupo, histórico sincronizado e lead de outra conexão não gravam nada
    nem recebem resposta.
 2. **Lead antigo, sem essa marca, fica de fora**, mesmo que clique no anúncio de novo.
-3. **Aqui a marca fraca de anúncio é mais estrita** que no canal comercial: sem identificador de clique nem de
-   origem, só a frase-gatilho abre lead (a lista de mensagens prontas não vale). A marca fica grudada na conversa,
-   e um contato pessoal que clicou um dia receberia resposta do agente.
+3. **Aqui a marca fraca de anúncio é mais estrita** que no canal comercial (a lista de mensagens prontas não
+   vale). Sem identificador de clique nem de origem, abre lead só a frase-gatilho **ou** o contato que **nunca
+   conversou** com o dono do número. Em conversa antiga segue descartada: a marca fica grudada e um contato
+   pessoal que clicou um dia receberia resposta do agente.
+   - **"Nunca conversou" é decidido pelo que está guardado:** nenhuma mensagem do contato com mais de 10 minutos,
+     nenhuma do dono antes dela e histórico que não esteja cheio (janela limitada pode ter apagado o passado).
+     **Na dúvida, a conversa é antiga.** Quem só conversou antes do que o banco conhece vai parecer novo.
+     Encaminhada e sem marca nenhuma continuam fora.
+   - **O mesmo contato mora em mais de um endereço:** o identificador oculto do WhatsApp (`@lid`) e o telefone,
+     e, em números brasileiros, com e sem o 9º dígito. A API pode trocar o `@lid` pelo telefone antes do
+     webhook, e um conhecido antigo parece novo. Guarde o telefone junto de cada conversa e compare **todos**.
+   - **Descarte de contato novo deixa uma linha de log** com o código do motivo e quais marcas vieram (sim ou
+     não). Nunca nome, número, texto ou id. Sem isso, um lead perdido não se explica depois.
+   - **Lead sem origem identificada e sem frase** vai para a ficha que tem anúncio, quando só uma das fichas da
+     empresa tem; com nenhuma ou mais de uma, fica na principal.
 4. **A fala do dono pelo celular entra na conversa e não para o agente** (política A, acima).
 5. **Envio bloqueado por padrão** na camada de envio, antes da chamada de rede. Cada exceção tem nome próprio e só
    é dada **depois de ler no banco** que o lead é daquela empresa e daquela conexão: texto e nota de voz, nunca
