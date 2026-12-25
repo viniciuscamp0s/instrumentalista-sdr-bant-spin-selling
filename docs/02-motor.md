@@ -178,7 +178,10 @@ seja **não ver e não falar**:
    - **Descarte de contato novo deixa uma linha de log** com o código do motivo e quais marcas vieram (sim ou
      não). Nunca nome, número, texto ou id. Sem isso, um lead perdido não se explica depois.
    - **Lead sem origem identificada e sem frase** vai para a ficha que tem anúncio, quando só uma das fichas da
-     empresa tem; com nenhuma ou mais de uma, fica na principal.
+     empresa tem; sem nenhuma, fica na principal.
+   - **Duas trilhas anunciadas na mesma empresa:** cada uma recebe o lead pela frase-gatilho ou pelo identificador
+     do anúncio dela. O clique sem identificador e sem frase vai para a **trilha declarada como padrão** (a que já
+     rodava), nunca para a ficha principal. Assim, anunciar a segunda não muda o comportamento da primeira.
 4. **A fala do dono pelo celular entra na conversa e não para o agente** (política A, acima).
 5. **Envio bloqueado por padrão** na camada de envio, antes da chamada de rede. Cada exceção tem nome próprio e só
    é dada **depois de ler no banco** que o lead é daquela empresa e daquela conexão: texto e nota de voz, nunca

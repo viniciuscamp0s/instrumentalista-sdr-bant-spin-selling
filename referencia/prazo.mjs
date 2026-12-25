@@ -19,15 +19,19 @@ export function prazoConhecido(tagsGravadas = [], tagsDaResposta = []) {
   return [...tagsGravadas, ...tagsDaResposta].some((t) => t.grupo === 'prazo' && String(t.valor).trim() !== '');
 }
 
+/** A resposta leva à proposta um lead que ainda não foi? Os outros motivos de chamar o responsável não contam. */
+export function fechaOLead(saida, etapa) {
+  const fecha = saida.chamar_humano ? saida.chamar_humano.motivo === 'qualificado' : saida.etapa === 'proposta';
+  return fecha && !['proposta', 'ganho', 'follow_up'].includes(etapa);
+}
+
 /**
  * A resposta fecha a qualificação sem o prazo ter sido dito nem perguntado?
  * Só o fechamento é barrado: quem pediu uma pessoa, suporte, desconto ou reclamou passa direto.
  */
 export function faltaPerguntarOPrazo(saida, { etapa, tagsGravadas, falasNossas, pergunta }) {
-  const fecha = saida.chamar_humano ? saida.chamar_humano.motivo === 'qualificado' : saida.etapa === 'proposta';
   return (
-    fecha &&
-    !['proposta', 'ganho', 'follow_up'].includes(etapa) &&
+    fechaOLead(saida, etapa) &&
     !prazoConhecido(tagsGravadas, saida.tags) &&
     !jaPerguntouOPrazo(falasNossas, pergunta)
   );

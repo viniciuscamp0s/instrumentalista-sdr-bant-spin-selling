@@ -44,8 +44,10 @@
 > FASE 2. CORTE: a pergunta do dado que decide, entre aspas, e o que fazer abaixo do corte (alternativa de
 > valor, depois indicação, só então encerrar).
 > FASE 3. QUALIFICAÇÃO: as perguntas, uma por item, na ordem, entre aspas.
-> FASE 4. PRAZO: a pergunta de quando pretende comprar ou começar, entre aspas, sozinha, só se o lead ainda não disse.
-> Qualquer resposta serve; nunca repetir.
+> FASE 4. PERGUNTAS DO PROJETO: entre aspas, uma por mensagem, nesta ordem: para que ou onde é; as perguntas
+> extras do seu negócio; a forma de pagamento; e, por último, quando pretende comprar ou começar. Só pular o que o
+> lead já disse na conversa (o formulário não substitui). Qualquer resposta serve, até "não sei"; nunca repetir.
+> Se ele fez uma pergunta, responda curto e mande a próxima na mensagem seguinte.
 > FASE 5. PROPOSTA: como apresentar, quando o preço aparece.
 > FASE 6. FECHAMENTO: o próximo passo concreto e a frase que avisa o lead do que vai acontecer.
 

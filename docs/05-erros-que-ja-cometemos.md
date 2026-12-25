@@ -65,6 +65,7 @@
 | Cliente da casa tratado como lead novo | o cadastro existia mas não ia ao prompt | bloco "cliente já cadastrado" no contexto; cliente existente não recebe captação |
 | Mensagem que o lead mandou durante um reinício se perdeu | a API não reenvia o webhook | reconciliação periódica das últimas mensagens |
 | 31% dos leads passados ao fechamento não tinham escrito mais nada, e ninguém sabia o prazo deles | a qualificação fechava sem perguntar para quando | pergunta do prazo antes de encaminhar, travada por código, com saída por silêncio que não perde o lead (`docs/01-metodo-de-venda.md`) |
+| Conversa rasa: o lead chegava ao vendedor só com o cadastro, e a proposta não tinha o que personalizar | o que o formulário respondia contava como qualificação, e o resto era opcional | perguntas do projeto antes de encaminhar, uma por mensagem, travadas por código; só passa quem disse um dado do projeto (`referencia/projeto.mjs`) |
 | Lead novo de anúncio sem identificação sumia no número pessoal, sem rastro | marca fraca era sempre descartada | contato que nunca conversou entra; todo descarte de contato novo deixa o motivo no log (`docs/02-motor.md`) |
 | Um conhecido antigo pareceria contato novo | a API trocava o identificador oculto pelo telefone e o passado ficava em outro endereço | guardar o telefone da conversa e comparar todos os endereços (`docs/02-motor.md`) |
 | Lead preso: a resposta falhou ao enviar e contava como respondida | `falhou` tratado como `enviado` | envio que falhou não responde a pergunta; 3ª falha vai ao humano |
@@ -109,7 +110,7 @@
 
 - [ ] O agente nasce desligado e em modo de teste, respondendo só a números de teste, com `/reset` funcionando
       (`docs/08-ensaio-e-lapidacao.md`): caminho padrão primeiro, depois os cenários de exceção.
-- [ ] Os 13 testes de `referencia/` passam na sua implementação (ou nas suas versões das travas).
+- [ ] Os testes de `referencia/` passam na sua implementação (ou nas suas versões das travas).
 - [ ] Você mandou: 3 mensagens seguidas, um áudio de 1 minuto, um print, um PDF, "é robô?", "quanto custa?" logo de
       cara, "não tenho interesse", "não, é a primeira vez", e um "ok" solto depois de uma pergunta do agente.
 - [ ] Um humano escreveu do celular no meio da conversa e o agente fez o que a sua política diz.

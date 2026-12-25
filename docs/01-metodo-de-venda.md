@@ -15,14 +15,15 @@ Tudo que o agente escreve serve para chegar lá ou para descobrir, rápido, que 
 |---|---|---|
 | 1. Abertura | apresentação com o nome real de quem atende, uma prova curta e verdadeira, e a primeira pergunta (o nome ou o dado-chave) | conexão |
 | 2. Corte | o dado que decide se faz sentido seguir (faixa de investimento, região, perfil). Logo no começo, antes de gastar a conversa | qualificação |
-| 3. Qualificação leve | as poucas perguntas que faltam do BANT, uma por vez, na ordem da ficha, terminando no prazo | qualificação |
+| 3. Qualificação | o que falta do BANT e as perguntas do projeto, uma por mensagem, na ordem da ficha, terminando no prazo | qualificação |
 | 4. Proposta | a solução, voltando ao que o lead contou com as palavras dele; o valor só aqui, se a ficha mandar | proposta |
 | 5. Fechamento | o próximo passo concreto (link, pagamento, passagem ao vendedor), avisando o lead do que vai acontecer | proposta |
 
 - **Abertura em uma mensagem, no máximo duas** (a segunda só depois da resposta). Script com três mensagens
   fixas em sequência chega embolado ou pela metade.
 - **Lead de formulário ou de campanha já passou pela fase 1:** não se apresenta de novo e não pergunta o que o
-  formulário respondeu. Segue da fase seguinte.
+  formulário respondeu. Segue da fase seguinte. O que o formulário não substitui são as perguntas do projeto
+  (abaixo): cadastro preenchido não é conversa.
 - **Saudação vazia ("oi", "bom dia") nunca é "fora do assunto":** é a abertura de um lead. Apresente-se e conduza.
 
 ## Abertura leve e qualificação mínima
@@ -35,15 +36,36 @@ escrito pelo cliente:
 1. **A primeira mensagem nunca pede dado pesado ou técnico** (CEP, endereço, medida, detalhe do produto, do
    imóvel ou da instalação). Ela pede no máximo o único dado que ainda falta para começar (a cidade, se o
    formulário não trouxe). Se o formulário já trouxe o que importa, ela confirma e faz uma pergunta só.
-2. **A qualificação mínima é curta e fixa:** só o que decide se vale passar ao vendedor (por exemplo: nome,
-   cidade e o dado que indica a faixa de investimento, perguntado na unidade que o lead conhece). Fechou esse
-   mínimo, falta só a pergunta do prazo (abaixo); com ela respondida, a mesma resposta move o lead para
-   proposta e chama o responsável. Não espere o resto.
-3. **Todo o resto vai numa única mensagem final de complemento, opcional,** na mesma resposta do fechamento:
-   "Pra deixar sua proposta mais personalizada, ajuda muito se você puder me mandar: [lista curta]. Se não tiver
-   agora, sem problema!" A lista sai da configuração (as perguntas extras da ficha, a forma de pagamento, o
-   endereço só se a ficha pedir, e o pedido opcional que a ficha definir). **Ela nunca trava o encaminhamento:**
-   o lead já foi passado ao vendedor, com ou sem resposta.
+2. **A qualificação mínima é curta e fixa:** o dado de corte e a identificação (por exemplo: nome, cidade e o
+   dado que indica a faixa de investimento, perguntado na unidade que o lead conhece). Fechado o mínimo, vêm as
+   perguntas do projeto; a última delas é a do prazo.
+3. **O que é realmente opcional** (endereço, se a ficha pedir, e o pedido extra que a ficha definir) **vai numa
+   única mensagem final de complemento,** na mesma resposta do fechamento: "Pra deixar sua proposta mais
+   personalizada, ajuda muito se você puder me mandar: [lista curta]. Se não tiver agora, sem problema!" Sem
+   nada opcional, não há complemento. **Ela nunca trava o encaminhamento.**
+
+### As perguntas do projeto, antes de encaminhar
+
+Cadastro preenchido não qualifica. Quando o agente passa o lead só com o que veio do formulário e o mínimo, a
+conversa fica rasa e a proposta vira um documento sem valor para quem recebe. Antes de encaminhar, o agente faz
+as poucas perguntas sem as quais o vendedor não monta uma proposta de verdade: **para que ou para onde é**, **as
+perguntas extras da ficha**, **a forma de pagamento** e, por último, **o prazo**.
+
+- **Uma por mensagem.** Só se pula o que o lead já disse na conversa; o formulário não substitui nenhuma.
+  Qualquer resposta serve, até "não sei", e nenhuma se repete.
+- **A trava é do código** (`referencia/projeto.mjs`): fechamento sem uma das perguntas obrigatórias vira a
+  pergunta que falta, sem segunda chamada ao modelo. As perguntas extras de cada empresa ficam por conta da ficha.
+- **Só passa quem disse pelo menos um dado do projeto.** "Não sei" não conta; o que veio só do formulário não
+  conta; o dado de corte e a cidade contam quando saíram da conversa. Sem nenhum, o agente faz mais uma pergunta
+  fácil de responder, sobre o projeto; sem resposta útil, manda uma frase fixa que deixa a porta aberta, e o lead
+  fica em qualificação.
+- **Pedir uma pessoa, suporte, reclamação, desconto, indicação e os outros motivos nunca são barrados.**
+- **A exceção é uma lista curta no código** (empresa que o dono do sistema mandou não mexer, roteiro próprio que
+  já pergunta mais, demonstração). Nelas vale só o mínimo, a pergunta do prazo e o resto no complemento, e a
+  ficha gerada delas não muda uma letra.
+- O que motivou a regra: comparando um período de roteiro com várias perguntas e outro de roteiro curto, o longo
+  teve mais conversa continuada e mais venda. Os anúncios também mudaram entre os períodos, então **é indício,
+  não prova**: meça no seu funil.
 
 ### A última pergunta antes de encaminhar: pra quando
 
@@ -60,11 +82,14 @@ pretende comprar (começar, resolver)**, com um texto fixo da configuração.
   motivos de chamar o responsável **nunca são barrados**.
 - **Ela vale para todo roteiro**, inclusive o que o cliente desenhou com etapas próprias e a demonstração. Se o
   roteiro já pedia o prazo na mensagem de complemento, tire de lá: não se pede duas vezes.
-- **Silêncio não perde o lead.** Parado de 2 h a 48 h na pergunta, sem fala do lead nem de ninguém da equipe e
-  sem ninguém ter mexido nele, o código move para proposta, chama o responsável e manda o resumo **só a ele**: o
-  lead não recebe nada. Sem IA, só das 8h às 20h, nunca no domingo (aviso barrado é aviso perdido). Trave a
-  conversa e confira de novo antes de encaminhar. Na empresa que exige o valor exato, sem o valor o lead não anda.
-  O que motivou a regra: em 30 dias, 31% dos leads passados ao fechamento não tinham escrito mais nada depois.
+- **Silêncio não perde o lead.** Parado de 2 h a 48 h numa pergunta do projeto (a do prazo inclusive), sem fala
+  do lead nem de ninguém da equipe e sem ninguém ter mexido nele, **quem já disse um dado do projeto** (aqui o
+  dado de corte e a cidade não contam) vai para proposta: o código chama o responsável e manda o resumo **só a
+  ele**, o lead não recebe nada. Quem não disse nenhum fica em qualificação, com o follow-up. Nas empresas da
+  lista de exceção, só a pergunta do prazo conta, sem exigir dado. Sem IA, só das 8h às 20h, nunca no domingo
+  (aviso barrado é aviso perdido). Trave a conversa e confira de novo antes de encaminhar. Na empresa que exige o
+  valor exato, sem o valor o lead não anda. O que motivou a saída: em 30 dias, 31% dos leads passados ao
+  fechamento não tinham escrito mais nada depois.
 
 **Exceção por empresa: o cliente que desenhou as próprias etapas.** Quando a ficha escrita pelo cliente já traz
 uma estrutura de etapas completa e testada (por exemplo, oito etapas em ordem, cada uma com a sua pergunta e a
@@ -120,7 +145,8 @@ O BANT clássico (Budget, Authority, Need, Timing) virou quatro perguntas de con
   veio e siga. Nunca peça o mesmo dado "no formato certo".
 - **Conferir uma vez um dado que parece errado é confirmar, não repetir.** Sem isso, um erro de digitação
   desqualifica um lead bom.
-- **Não pergunte o que o sistema já sabe ou consegue deduzir.** Campo de atrito sai.
+- **Não pergunte o que o sistema já sabe ou consegue deduzir.** Campo de atrito sai. A exceção são as perguntas
+  do projeto: o que o lead marcou num formulário não vale como dito na conversa.
 
 ## Desqualificar sem queimar
 

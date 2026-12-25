@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25
+
+- **As perguntas do projeto antes de encaminhar** (`docs/01-metodo-de-venda.md`, `referencia/projeto.mjs`): para
+  que é, as perguntas da ficha, pagamento e prazo, uma por mensagem, mesmo em campanha de formulário; o código
+  troca o fechamento pela pergunta que falta e só passa ao responsável quem disse um dado do projeto. A saída por
+  silêncio passa a valer para qualquer dessas perguntas. O complemento final fica só com o que é opcional.
+- **Duas trilhas anunciadas** (`docs/02-motor.md`): o clique sem identificação e sem frase vai para a trilha
+  padrão declarada, nunca para a ficha principal.
+
 ## 2026-12-24
 
 - **A última pergunta antes de encaminhar: pra quando** (`docs/01-metodo-de-venda.md`, `referencia/prazo.mjs`):

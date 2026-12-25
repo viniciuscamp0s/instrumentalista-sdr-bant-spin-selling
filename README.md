@@ -81,11 +81,12 @@ JavaScript puro, sem dependência, Node 20 ou mais:
 | [`referencia/recusa.mjs`](referencia/recusa.mjs) | recusa e pedido para sair por palavras, com a trava "preço e dúvida nunca são recusa" |
 | [`referencia/regras.mjs`](referencia/regras.mjs) | etapa só para a frente, BANT, MQL/SQL, tags, nome do lead |
 | [`referencia/prazo.mjs`](referencia/prazo.mjs) | a pergunta do prazo antes de encaminhar e a saída quando o lead fica em silêncio |
+| [`referencia/projeto.mjs`](referencia/projeto.mjs) | as perguntas do projeto antes de encaminhar e a exigência de um dado dito pelo lead |
 | [`referencia/ritmo.mjs`](referencia/ritmo.mjs) | quando responder, quando descartar, "digitando", espera em falha |
 | [`referencia/ensaio.mjs`](referencia/ensaio.mjs) | modo ensaio só para números de teste e o `/reset` que apaga a conversa de teste |
 
 ```bash
-npm test   # 16 testes, cada um é um erro real que um agente cometeu ou uma trava do ensaio
+npm test   # cada teste é um erro real que um agente cometeu ou uma trava do ensaio
 ```
 
 ## O que não está aqui
