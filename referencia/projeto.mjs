@@ -7,11 +7,20 @@ import { semAcento } from './texto.mjs';
 
 const NAO_DISSE = /^(?:(?:ainda )?nao (?:sabe|sei|soube|informad[oa]|informou|respondeu)\b.*|n\/?a)$/u;
 
-/** `grupos` são os grupos de tag que contam como dado do projeto ("não sei" não conta). */
-export function temDadoDoProjeto(tags, grupos) {
+// Valor que só repete a pergunta ou não informa nada não é dado do projeto.
+const VAZIOS = new Set(['sem ideia', 'outro', 'false']);
+const ARTIGO = /^(?:o|a|um|uma|meu|minha) /u;
+
+/**
+ * `grupos` são os grupos de tag que contam como dado do projeto ("não sei" não conta). `palavrasDaPergunta`
+ * são o assunto das suas perguntas e o nome do produto: um valor que é só uma delas não informa nada.
+ */
+export function temDadoDoProjeto(tags, grupos, palavrasDaPergunta = []) {
+  const ecos = new Set(palavrasDaPergunta.map((p) => semAcento(p).trim()));
   return tags.some((t) => {
     const valor = semAcento(t.valor).trim();
-    return grupos.includes(t.grupo) && valor !== '' && !NAO_DISSE.test(valor);
+    const vazio = NAO_DISSE.test(valor) || VAZIOS.has(valor) || ecos.has(valor) || ecos.has(valor.replace(ARTIGO, ''));
+    return grupos.includes(t.grupo) && valor !== '' && !vazio;
   });
 }
 
@@ -23,6 +32,7 @@ export function temDadoDoProjeto(tags, grupos) {
  *   prazo: texto da pergunta do prazo (sempre a última)
  *   gruposDoProjeto: grupos de tag que contam como dado dito (inclui `prazo`)
  *   gruposDeCorte: grupos que só contam quando `corteDitoNaConversa` (nunca vindos só do formulário)
+ *   palavrasDaPergunta: ['espaço', 'pagamento', ...], valores que só repetem a pergunta
  *   reserva: { pergunta, reconhece(fala), mensagem } para quem não disse nenhum dado
  */
 export function perguntaQueFalta(saida, ctx, config) {
@@ -37,6 +47,6 @@ export function perguntaQueFalta(saida, ctx, config) {
     return config.prazo;
   }
   const grupos = corteDitoNaConversa ? [...config.gruposDoProjeto, ...config.gruposDeCorte] : config.gruposDoProjeto;
-  if (temDadoDoProjeto(tags, grupos)) return null;
+  if (temDadoDoProjeto(tags, grupos, config.palavrasDaPergunta)) return null;
   return falasNossas.some(config.reserva.reconhece) ? config.reserva.mensagem : config.reserva.pergunta;
 }

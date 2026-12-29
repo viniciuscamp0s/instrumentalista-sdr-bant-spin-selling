@@ -55,8 +55,9 @@ perguntas extras da ficha**, **a forma de pagamento** e, por último, **o prazo*
   Qualquer resposta serve, até "não sei", e nenhuma se repete.
 - **A trava é do código** (`referencia/projeto.mjs`): fechamento sem uma das perguntas obrigatórias vira a
   pergunta que falta, sem segunda chamada ao modelo. As perguntas extras de cada empresa ficam por conta da ficha.
-- **Só passa quem disse pelo menos um dado do projeto.** "Não sei" não conta; o que veio só do formulário não
-  conta; o dado de corte e a cidade contam quando saíram da conversa. Sem nenhum, o agente faz mais uma pergunta
+- **Só passa quem disse pelo menos um dado do projeto.** "Não sei" não conta; o valor que só repete a pergunta
+  (o assunto dela ou o nome do produto, com ou sem artigo) ou não informa nada ("sem ideia", "outro", "false")
+  também não; o que veio só do formulário não conta; o dado de corte e a cidade contam quando saíram da conversa. Sem nenhum, o agente faz mais uma pergunta
   fácil de responder, sobre o projeto; sem resposta útil, manda uma frase fixa que deixa a porta aberta, e o lead
   fica em qualificação.
 - **Pedir uma pessoa, suporte, reclamação, desconto, indicação e os outros motivos nunca são barrados.**

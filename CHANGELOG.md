@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29
+
+- **Eco da pergunta não é dado do projeto** (`docs/01-metodo-de-venda.md`, `docs/05-erros-que-ja-cometemos.md`,
+  `referencia/projeto.mjs`): quem responde só a palavra da própria pergunta, ou algo que não informa nada, não passa
+  mais ao vendedor. Quem já instalou: informe `palavrasDaPergunta` na configuração.
+
 ## 2026-12-25
 
 - **As perguntas do projeto antes de encaminhar** (`docs/01-metodo-de-venda.md`, `referencia/projeto.mjs`): para

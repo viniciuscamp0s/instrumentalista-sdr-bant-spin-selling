@@ -39,3 +39,12 @@ test('dado de corte só conta se saiu da conversa', () => {
 test('outros motivos de chamar o responsável nunca são barrados', () => {
   assert.equal(perguntaQueFalta({ ...fecha, chamar_humano: { motivo: 'pediu_humano' } }, ctx, config), null);
 });
+
+test('valor que só repete a pergunta não é dado do projeto', () => {
+  const palavras = ['espaço', 'pagamento'];
+  const tem = (valor) => temDadoDoProjeto([{ grupo: 'uso', valor }], ['uso'], palavras);
+  for (const eco of ['Espaço', 'o espaço', 'meu pagamento', 'sem ideia', 'outro', 'false']) assert.equal(tem(eco), false, eco);
+  assert.equal(tem('espaço comercial'), true);
+  const comEco = { ...ctx, falasNossas: feitas, tagsGravadas: [{ grupo: 'uso', valor: 'Espaço' }] };
+  assert.equal(perguntaQueFalta(fecha, comEco, { ...config, palavrasDaPergunta: palavras }), config.reserva.pergunta);
+});
