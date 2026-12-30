@@ -119,6 +119,27 @@ respondo" da equipe no começo deixa o lead sem nome, sem cidade e sem faixa, e 
 vazia. Funil que já converte muito bem com a equipe assumindo cedo pode deixar a política B desligada: é uma
 chave por conta, não regra global.
 
+### A variante para a equipe que já atende: assumir desde a primeira mensagem
+
+Há operação em que a equipe começa a conversar antes de qualquer qualificação e o agente escreve por cima de quem
+já atende. Para ela, uma **segunda chave** por conta, que só vale junto da primeira (política B ligada):
+
+1. **Em qualquer etapa**, a fala humana, pelo celular ou pela caixa de entrada, passa o lead ativo para o humano.
+   Ligada sozinha, sem a política B, ela não faz nada.
+2. **A resposta automática do WhatsApp Business** (saudação, ausência) não assume.
+3. **O follow-up agendado é cancelado** e a mensagem seguinte do lead não entra na fila do agente.
+4. **Nada religa o agente sozinho:** resposta a reativação, nutrição ou campanha e novo cadastro do mesmo lead
+   continuam com o humano até alguém clicar em **Devolver para IA**. A trava se lê do histórico (existe evento de
+   assumir, ou mensagem humana de saída não automática, sem devolução posterior), não só do estado atual do lead,
+   que outro fluxo pode reescrever.
+5. **Quem liga é só o responsável pelo agente.** A chave fica fora de qualquer integração pela qual o cliente
+   muda a própria configuração, e o "desfazer" dessa integração preserva o valor atual dela.
+6. **Antes de voltar uma versão do sistema, tire a chave da configuração.** Com validação estrita, a versão
+   anterior não conhece o campo e lê a configuração inteira como inválida.
+
+Sem a chave, nada muda nas outras contas. O custo é o mesmo do parágrafo acima: quem assume cedo fica
+responsável por colher os dados que o agente colheria.
+
 ### O botão Assumir / Devolver para IA: uma regra só, em todo lugar
 
 O botão que passa a conversa de quem atende (a IA ou uma pessoa) existe em vários pontos da tela (cartão do

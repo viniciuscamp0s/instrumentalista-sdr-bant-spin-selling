@@ -52,6 +52,7 @@
 | Sintoma | Causa | Trava |
 |---|---|---|
 | Qualquer "ok" do dono no celular parava o agente; 4 leads parados dias | fala da equipe trocava o dono da conversa | política explícita (`docs/02-motor.md`): troca só por botão ou pelo agente |
+| Mais de 100 mensagens do agente e do follow-up saíram depois de a equipe já estar atendendo, todas em lead que ainda não tinha chegado à proposta | a fala humana só assumia depois da qualificação mínima, e a equipe atendia antes disso | segunda chave por conta: assumir desde a primeira mensagem, e nada religa o agente sem a devolução (`docs/02-motor.md`) |
 | A equipe e o agente se apresentaram ao mesmo lead com 7 minutos de diferença | a fala da equipe não pausava o agente no fluxo de atendimento | escolha a política certa para o seu caso; quem decide se o agente responde é código, nunca o julgamento dele |
 | O eco do áudio que o próprio sistema mandou virou "humano assumiu" | eco não reconhecido | linha pendente gravada antes do envio, com o mesmo corpo do eco, por tipo de mensagem |
 | Um disparo em massa ia desligar a IA em 852 conversas | cada eco do disparo virava "equipe digitou"; comparação por igualdade | campanha registrada antes do envio; reconhecimento por aproximação (80% das palavras) |

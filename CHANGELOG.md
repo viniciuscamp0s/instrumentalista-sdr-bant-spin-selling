@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30
+
+- **A equipe pode assumir desde a primeira mensagem** (`docs/02-motor.md`, `docs/05-erros-que-ja-cometemos.md`,
+  `prompt/ficha-da-empresa.md`): segunda chave por conta, só junto da política B. A fala humana para o agente e o
+  follow-up em qualquer etapa, e reativação, campanha e novo cadastro não o religam até a devolução. Quem já
+  instalou e não quer isso não precisa mudar nada.
+
 ## 2026-12-29
 
 - **Eco da pergunta não é dado do projeto** (`docs/01-metodo-de-venda.md`, `docs/05-erros-que-ja-cometemos.md`,
