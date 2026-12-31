@@ -24,6 +24,16 @@ export function saudacaoDaHora(agora, fuso) {
   return hora >= 12 && hora < 18 ? 'Boa tarde' : 'Boa noite';
 }
 
+/** Nome do mês no fuso da empresa, para {mes_vigente}: troca sozinho na virada, sem ninguém editar a ficha. */
+export function mesVigente(agora, fuso) {
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: fuso, month: 'long' }).format(agora);
+}
+
+/** Troca todas as ocorrências de {mes_vigente} pelo mês do ENVIO. No toque de follow-up, rode antes de comNome. */
+export function comMes(texto, agora, fuso) {
+  return texto.replaceAll('{mes_vigente}', mesVigente(agora, fuso));
+}
+
 /** Texto literal da ficha com o nome do lead no lugar de {primeiro_nome}; sem nome, a vírgula sai junto. */
 export function comNome(texto, primeiroNome) {
   // Substituição por função: um nome com "$&" não vira padrão.

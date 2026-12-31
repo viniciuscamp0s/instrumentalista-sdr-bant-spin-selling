@@ -10,8 +10,9 @@
 >    valor inventado. Campo sem informação fica fora da ficha.
 > 3. **Linguagem natural, nunca notação.** Nada de seta (→), símbolo (≥ ≤), `===`, "Registrar campo", "Mover para".
 >    Condição vira frase: "se o investimento for de 5 mil ou mais".
-> 4. **Variável é sempre `{chave}`**, nunca `[chave]`. O agente conhece por padrão `{primeiro_nome}` e `{saudacao}`
->    (Bom dia, Boa tarde ou Boa noite, pela hora).
+> 4. **Variável é sempre `{chave}`**, nunca `[chave]`. O agente conhece por padrão `{primeiro_nome}` , `{saudacao}`
+>    (Bom dia, Boa tarde ou Boa noite, pela hora) e `{mes_vigente}` (o nome do mês atual). Condição que vale
+>    "este mês" se escreve com `{mes_vigente}`, e só se for verdade: nunca para fabricar urgência.
 > 5. **Não descreva capacidade que o agente não tem** (agendar, mandar arquivo, mandar áudio) a menos que o seu
 >    sistema faça isso de verdade.
 >
@@ -71,8 +72,8 @@
 > O que mais o agente precisa saber. "Sucesso nesta conversa é..."
 
 ## Mensagens do follow-up
-> Não vai ao prompt da resposta: o seu código lê esta seção. Pelo menos 2 versões por toque. A única variável
-> é {primeiro_nome}, no começo ou depois de vírgula. Sem desculpa, sem R$, sem link, sem escassez.
+> Não vai ao prompt da resposta: o seu código lê esta seção. Pelo menos 2 versões por toque. As únicas variáveis
+> são {primeiro_nome}, no começo ou depois de vírgula, e {mes_vigente}. Sem desculpa, sem R$, sem link, sem escassez.
 
 ### Toque 1
 - "{primeiro_nome}, conseguiu ver minha última mensagem?"

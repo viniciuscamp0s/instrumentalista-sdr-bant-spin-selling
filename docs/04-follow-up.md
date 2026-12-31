@@ -3,7 +3,7 @@
 ## O princípio
 
 **Nenhuma IA escreve o toque de follow-up.** O follow-up sai de um banco de mensagens prontas, aprovadas
-pelo dono, com uma variável só (`{primeiro_nome}`). A IA entra quando o lead responde: aí é continuidade
+pelo dono, com duas variáveis só (`{primeiro_nome}` e `{mes_vigente}`). A IA entra quando o lead responde: aí é continuidade
 do atendimento. Antes desta regra, cada toque escrito por IA custava cerca de US$ 0,0025 e o texto variava
 sem controle; hoje o custo de API do follow-up é zero por construção, e quem decide NÃO mandar também é
 código (respondeu, recusou, pediu para sair, humano assumiu, não entregue).
@@ -28,7 +28,11 @@ Mora na ficha da empresa, seção "Mensagens do follow-up" (modelo em `prompt/fi
 Antes de qualquer envio, o banco passa por esta validação (se falhar, **nada sai**, nem em teste):
 
 - **pelo menos 2 versões por passo**, sem versão repetida;
-- a única variável é `{primeiro_nome}`, **só no começo ou depois de vírgula**, uma vez. Assim a mesma
+- as únicas variáveis são `{primeiro_nome}` e `{mes_vigente}`; chave desconhecida ou parecida (`{mes}`) reprova
+  o banco;
+- `{mes_vigente}` vira o **mês do envio** (não o do agendamento nem o da aprovação) no fuso da empresa, em
+  todas as vezes que aparece, antes de tratar o nome. O tamanho se testa com o mês mais longo;
+- `{primeiro_nome}` vai **só no começo ou depois de vírgula**, uma vez. Assim a mesma
   versão serve com e sem nome (sem nome, tira o nome e a vírgula);
 - **sem pedido de desculpa, sem valor em R$, sem link**;
 - passa pela mesma conferência das respostas (sem travessão, ponto e vírgula, reticências, expressões proibidas),

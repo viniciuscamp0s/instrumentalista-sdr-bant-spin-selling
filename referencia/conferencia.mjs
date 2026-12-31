@@ -20,6 +20,9 @@ const LINK_NO_TEXTO =
 const semProtocolo = (link) => link.replace(/^https?:\/\//iu, '').replace(/^www\./iu, '').replace(/\/+$/u, '');
 const limparLink = (link) => link.replace(/[.,;:!?)\]”"']+$/u, '');
 
+// Chave da ficha ({primeiro_nome}, {mes_vigente}...) que a IA copiou sem trocar pelo valor.
+const MARCADOR_CRU = /\{[\p{L}\p{N}_]+\}/u;
+
 /**
  * O modelo respondeu a pergunta do NOSSO lado como se fosse o lead
  * ("Ajuda sim." depois de "isso já ajuda a entender melhor?").
@@ -62,6 +65,7 @@ export function conferirResposta(bolhas, ctx) {
     if (/[—–]/u.test(texto)) erros.push(`${pos} tem travessão`);
     if (texto.includes(';')) erros.push(`${pos} tem ponto e vírgula`);
     if (texto.includes('…') || /\.{3,}/u.test(texto)) erros.push(`${pos} tem reticências`);
+    if (MARCADOR_CRU.test(texto)) erros.push(`${pos} tem um marcador da ficha que não foi trocado`);
     if (/desculp/u.test(semAcento(texto))) erros.push(`${pos} pede desculpa`);
     const normal = semAcento(texto);
     for (const frase of proibidas) if (normal.includes(frase)) erros.push(`${pos} usa a expressão proibida "${frase}"`);

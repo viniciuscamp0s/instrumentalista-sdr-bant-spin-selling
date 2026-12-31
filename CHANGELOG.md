@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31
+
+- **Mês vigente sem editar a ficha, e chave crua não sai** (`docs/02-motor.md`, `docs/04-follow-up.md`,
+  `docs/05-erros-que-ja-cometemos.md`, `prompt/`, `referencia/texto.mjs`, `referencia/conferencia.mjs`):
+  `{mes_vigente}` vira o nome do mês no fuso da empresa, na resposta e no follow-up, e qualquer `{chave}` que
+  sobrar na mensagem reprova na conferência. Quem já instalou: leve a trava para a sua conferência.
+
 ## 2026-12-30
 
 - **A equipe pode assumir desde a primeira mensagem** (`docs/02-motor.md`, `docs/05-erros-que-ja-cometemos.md`,

@@ -46,6 +46,9 @@ muito mais previsível que um "agente com ferramentas".
      variável aqui (data, nome, estado), senão o cache do provedor não vale e o custo sobe;
    - **saudação pela hora:** se a ficha usa `{saudacao}`, o estado leva Bom dia, Boa tarde ou Boa noite pela
      hora do fuso do lead (o servidor costuma rodar em UTC). Muda com a hora: só na parte variável;
+   - **mês vigente:** se a ficha usa `{mes_vigente}` (uma condição que vale dentro do mês, por exemplo), o
+     estado leva o nome do mês no fuso da empresa (`mesVigente` em `referencia/texto.mjs`). Ninguém edita a
+     ficha na virada. Muda com o mês: só na parte variável, e só quando a ficha usa a chave;
    - **texto literal da ficha com `{primeiro_nome}`** (o que o código confere palavra por palavra): troque pelo
      nome **antes** da conferência; sem nome, sai junto com a vírgula que o precede (`referencia/texto.mjs`);
    - **parte variável:** estado atual (primeiro nome, etapa, BANT em sim/não/não se sabe, tags), a conversa
@@ -57,7 +60,7 @@ muito mais previsível que um "agente com ferramentas".
    entrada + o máximo de saída). No teto: não chama e reagenda o lead em 10 min, para os leads de uma
    empresa no teto não travarem a fila das outras.
 10. **Chame o modelo** (timeout 60 s, máximo de saída 2.000 tokens). **Conferência** do texto
-    (`conferirResposta`). Reprovou: **segunda e última tentativa**, com os erros escritos no prompt
+    (`conferirResposta`; chave da ficha que sai crua na mensagem, como `{mes_vigente}`, também reprova). Reprovou: **segunda e última tentativa**, com os erros escritos no prompt
     (`instrucaoDeCorrecao`). Reprovou de novo: não envia nada e passa ao humano.
 11. **Antes de enviar, confira se a resposta ficou velha** (`respostaFicouVelha`): o lead mandou outra
     mensagem, um humano assumiu ou escreveu, a etapa mudou na mão? Descarte. A próxima rodada responde tudo

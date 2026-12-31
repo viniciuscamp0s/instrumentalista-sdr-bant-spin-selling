@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
   comAPerguntaDoPrazo, encaminharPorSilencio, faltaPerguntarOPrazo, perguntaQuandoResolver,
 } from './prazo.mjs';
-import { comNome, saudacaoDaHora } from './texto.mjs';
+import { conferirResposta } from './conferencia.mjs';
+import { comMes, comNome, mesVigente, saudacaoDaHora } from './texto.mjs';
 
 const pergunta = 'Última pergunta: quando você pretende começar?';
 const fecha = { mensagens: ['Fechado!'], etapa: 'proposta', tags: [], chamar_humano: { motivo: 'qualificado' } };
@@ -38,4 +39,18 @@ test('saudação pelo fuso e nome no texto literal', () => {
   assert.equal(saudacaoDaHora(new Date('2026-01-10T14:00:00Z'), 'America/Sao_Paulo'), 'Bom dia');
   assert.equal(comNome('Oi, {primeiro_nome}!', null), 'Oi!');
   assert.equal(comNome('Oi, {primeiro_nome}!', 'Ana'), 'Oi, Ana!');
+});
+
+test('mês vigente vira no fuso da empresa, não em UTC', () => {
+  const fuso = 'America/Sao_Paulo';
+  assert.equal(mesVigente(new Date('2027-01-01T02:59:59Z'), fuso), 'dezembro');
+  assert.equal(mesVigente(new Date('2027-01-01T03:00:00Z'), fuso), 'janeiro');
+  const agora = new Date('2027-03-15T12:00:00Z');
+  assert.equal(comNome(comMes('{primeiro_nome}, vale em {mes_vigente}, só em {mes_vigente}.', agora, fuso), 'Ana'), 'Ana, vale em março, só em março.');
+});
+
+test('marcador da ficha que saiu cru é reprovado', () => {
+  assert.ok(conferirResposta(['Vale até o fim de {mes_vigente}'], {}).some((e) => e.includes('marcador')));
+  assert.ok(conferirResposta(['Oi, {primeiro_nome}!'], {}).some((e) => e.includes('marcador')));
+  assert.deepEqual(conferirResposta(['Vale até o fim de março'], {}), []);
 });

@@ -36,6 +36,7 @@
 | Mensagem de reativação pedindo desculpa pela demora | texto escrito do zero, ignorando o tom aprovado | todo texto nasce da ficha e do tom aprovado; "desculp" reprovado por código |
 | Follow-up com "a agenda está enchendo, entre na frente da fila" | escassez que não era verdade | escassez só se for fato da ficha; termos de escassez recusados por código |
 | Modelo barato assinou com o nome numa mensagem solta, se reapresentou no meio, mandou mensagem vazia | modelo pequeno lê a ficha ao pé da letra | "cuidados de escrita" no prompt; mensagem vazia reprovada por código; **teste cego** antes de trocar de modelo |
+| Condição "deste mês" escrita na ficha com o nome do mês envelhece na virada, e a chave que o troca pode sair crua ("vaga em {mes_vigente}") | texto fixo que depende da data; o modelo copia a chave em vez do valor | `{mes_vigente}` preenchido pelo código no fuso da empresa, na parte variável; qualquer `{chave}` na mensagem reprova na conferência |
 | Gravou `nivel: <nome do lead>` nas tags | o formato de saída aceitava qualquer coisa | saída estruturada com listas fechadas (`saida.schema.json`) |
 | O agente perguntou de novo o que o lead tinha acabado de dizer (5 em 92 casos medidos) | roteiro numerado sem condição de saída; ordem "SEMPRE pergunte X" sem exceção | toda ordem imperativa traz na mesma frase a exceção "se já respondeu, não pergunte" com os sinais literais |
 | Respondeu "fora do escopo" a um "Olá" e pulou a apresentação | regra de escopo ampla demais | saudação vazia nunca é fora do assunto |

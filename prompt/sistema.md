@@ -108,6 +108,8 @@ o tom, as objeções, as regras e quando chamar o responsável. Siga a ficha e n
 ```text
 # ESTADO ATUAL
 primeiro_nome: {primeiro_nome ou "sem nome"}
+saudacao: {Bom dia|Boa tarde|Boa noite}   (só se a ficha usa a chave)
+mes_vigente: {nome do mês}                (só se a ficha usa a chave)
 etapa: {etapa}
 bant: orçamento {sim|não|não se sabe}, decisor {...}, necessidade {...}, prazo {...}
 tags: {grupo: valor, ...}
