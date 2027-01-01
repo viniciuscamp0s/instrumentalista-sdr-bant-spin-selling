@@ -299,7 +299,33 @@ ligados na empresa, o card sai da etapa de entrada da venda para a etapa de recr
 | Teto mensal por empresa | conferido antes de cada chamada; aviso a 80%, para a 100% | custo nunca é surpresa |
 | Falha técnica | espera 30 s, 60 s, 120 s; na 3ª, humano | não martelar a API caída nem deixar o lead sem ninguém |
 | Resposta torta que a API já cobrou | direto ao humano, sem nova tentativa paga | não pagar duas vezes pelo mesmo erro |
+| Entrega recusada depois do aceite | conta como falha: 30 s, 60 s; na 3ª, humano + aviso | quem bloqueou o número não recebe nada, e o agente não pode insistir sozinho |
 | Modo ensaio | o agente nasce desligado e só responde a números de teste, com `/reset` para recomeçar (`docs/08-ensaio-e-lapidacao.md`) | nada chega a lead real sem ser visto antes |
+
+## A recusa que chega depois do aceite
+
+A API do WhatsApp aceita o envio, devolve o id e, segundos depois, o recibo de entrega volta com erro (quem
+bloqueou o número, por exemplo). Para o agente, mensagem que falhou não responde a pergunta: sem trava, ele lê
+"ainda não respondi" e gera outra resposta paga, e outra. Aconteceu: 22 mensagens em 3 minutos para o mesmo
+lead, 3 entregues e 19 recusadas.
+
+1. **Conte a recusa antes de chamar o modelo.** Recusa nova é mensagem do agente, aceita pela API (tem id),
+   com status de falha, depois da última fala do lead e enviada depois da espera da falha anterior.
+2. **Uma resposta recusada é uma falha só**, com quantas bolhas for.
+3. **Espera 30 s, 60 s e na terceira o humano**, com um aviso único que diz o motivo: as respostas não estão
+   chegando e a pessoa pode ter bloqueado o número.
+4. **O sucesso na hora do envio não zera a contagem** enquanto houver recusa depois da última fala do lead.
+   Fala nova do lead encerra a rodada, e a próxima resposta sem recusa limpa a contagem.
+5. **O seu webhook precisa receber a atualização de status** da mensagem enviada. Sem o recibo, a trava não existe.
+
+Código de referência: `referencia/entrega.mjs`.
+
+## Quem preenche um formulário e o agente chama
+
+Quando o agente toma a iniciativa assim que o cadastro termina, o lead **nasce já na conexão e na trilha
+certas, com a abertura enviada**, e a ficha daquela trilha traz a seção "Quem veio do formulário" dizendo como
+seguir. Só dispara para formulários de uma lista declarada, a partir de uma data de início (o histórico não é
+chamado), e nasce desligado: ensaio antes do real, e o real só com o sim do dono.
 
 ## Teste com o serviço real, não só com o simulado
 

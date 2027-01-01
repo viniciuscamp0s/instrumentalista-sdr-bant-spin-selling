@@ -52,6 +52,10 @@
 > FASE 5. PROPOSTA: como apresentar, quando o preço aparece.
 > FASE 6. FECHAMENTO: o próximo passo concreto e a frase que avisa o lead do que vai acontecer.
 
+## Quem veio do formulário
+> Só se o agente chama quem acabou de preencher um formulário. A abertura já saiu: escreva o que fazer na
+> primeira resposta do lead, sem se apresentar de novo e sem repetir o que o formulário perguntou.
+
 ## Tom de voz
 > 3 a 6 linhas. Ex.: "Direto e próximo, de quem vive o mercado. Pode usar tô, tá, pra. No máximo um emoji
 > leve, e só às vezes." Palavras que a marca usa e as que ela nunca usa.

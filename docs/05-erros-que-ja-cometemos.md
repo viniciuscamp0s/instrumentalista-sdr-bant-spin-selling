@@ -74,6 +74,7 @@
 | Lead preso: a resposta falhou ao enviar e contava como respondida | `falhou` tratado como `enviado` | envio que falhou não responde a pergunta; 3ª falha vai ao humano |
 | Ordem da conversa trocada | hora do aparelho do lead | vale a hora em que a mensagem chegou ao servidor |
 | A etapa que a equipe mudou à mão foi sobrescrita pelo agente | atualização sem condição | só muda se ninguém mexeu durante a geração |
+| 22 mensagens em 3 minutos para o mesmo lead (3 entregues, 19 recusadas) | a API aceitava o envio e o erro vinha no recibo segundos depois; o agente lia como "ainda não respondi" | recusa depois do aceite conta como falha (uma por resposta): 30 s, 60 s, humano; o sucesso do envio não zera a contagem (`referencia/entrega.mjs`) |
 | Um número sozinho podia gastar o teto do mês | sem limite por conversa | 20 chamadas por conversa por hora |
 | Ligar o agente fez ele responder conversas antigas | sem janela de idade | pergunta com mais de 6 h não se responde; follow-up só de conversa com até 24 h |
 | Aviso ao vendedor com o texto da conversa do lead | privacidade não pensada | aviso leva nome, motivo e link |

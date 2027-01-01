@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01
+
+- **A recusa que chega depois do aceite também conta** (`docs/02-motor.md`, `docs/05-erros-que-ja-cometemos.md`,
+  `referencia/entrega.mjs`): quando o WhatsApp aceita o envio e o recibo volta com erro, o agente conta uma falha
+  por resposta, espera 30 e 60 segundos e na terceira chama o humano, em vez de responder em laço. Quem já
+  instalou: leve a trava para antes da chamada do modelo e confira que o webhook recebe o status das mensagens.
+- **Quem preenche o formulário e o agente chama** (`docs/02-motor.md`, `prompt/ficha-da-empresa.md`): o lead
+  nasce com a abertura enviada, e a ficha diz como seguir.
+
 ## 2026-12-31
 
 - **Mês vigente sem editar a ficha, e chave crua não sai** (`docs/02-motor.md`, `docs/04-follow-up.md`,
