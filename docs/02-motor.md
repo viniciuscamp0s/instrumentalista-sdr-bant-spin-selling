@@ -327,6 +327,20 @@ certas, com a abertura enviada**, e a ficha daquela trilha traz a seção "Quem 
 seguir. Só dispara para formulários de uma lista declarada, a partir de uma data de início (o histórico não é
 chamado), e nasce desligado: ensaio antes do real, e o real só com o sim do dono.
 
+## Número que também atende outras coisas: só o formulário entra
+
+Há número em que o agente só pode falar com quem preencheu o formulário: o mesmo WhatsApp faz disparo em massa,
+atende clientes e recebe contato do dia a dia, e quem responde a um disparo continua com uma pessoa. Nesse caso a
+conta entra numa lista declarada no código (**só do formulário**), e só o lead com origem `formulário` é atendido.
+
+- **A origem vem gravada no lead** por quem o criou. Lead sem essa marca fica de fora, mesmo com o agente ativo
+  nele: na dúvida, o silêncio.
+- **A trava vale nos três caminhos**, senão vaza por um deles: a fila que escolhe quem responder, o follow-up e o
+  motor, na hora de responder.
+- **No motor ela é a primeira checagem**, antes de ler mídia (transcrição, leitura de imagem) ou chamar o modelo:
+  quem fica de fora não gasta um centavo. Registre o motivo do pulo (`fora_do_cadastro`).
+- **É por conta, não geral:** nas outras contas, anúncio e demais origens continuam entrando como antes.
+
 ## Teste com o serviço real, não só com o simulado
 
 Os dois defeitos mais caros que tivemos passaram em todos os testes e quebraram em produção:

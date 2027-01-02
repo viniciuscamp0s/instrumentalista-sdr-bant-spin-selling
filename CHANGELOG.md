@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02
+
+- **Número que também atende outras coisas: só o formulário entra** (`docs/02-motor.md`): para a conta que divide o
+  WhatsApp com disparo e atendimento humano, o agente e o follow-up só falam com o lead que veio do formulário, e o
+  resto é pulado antes de gastar com mídia ou modelo. Quem já instalou e está nesse caso: grave a origem no lead e
+  aplique o filtro na fila, no follow-up e no motor.
+
 ## 2027-01-01
 
 - **A recusa que chega depois do aceite também conta** (`docs/02-motor.md`, `docs/05-erros-que-ja-cometemos.md`,
